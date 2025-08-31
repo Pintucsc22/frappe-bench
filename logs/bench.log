@@ -1,0 +1,124 @@
+2025-08-30 07:10:17,338 DEBUG cd frappe-bench && python3 -m venv env
+2025-08-30 07:10:23,064 DEBUG cd frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade pip
+2025-08-30 07:10:26,823 DEBUG cd frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet wheel
+2025-08-30 07:10:28,709 LOG Getting frappe
+2025-08-30 07:10:28,709 DEBUG cd frappe-bench/apps && git clone https://github.com/frappe/frappe.git  --depth 1 --origin upstream
+2025-08-30 07:10:40,765 LOG Installing frappe
+2025-08-30 07:10:41,775 ERROR There was a problem while creating frappe-bench
+2025-08-30 07:11:42,453 WARNING /home/kali/.local/bin/bench init frappe-bench executed with exit code 1
+2025-08-30 07:15:03,812 INFO /home/kali/.local/bin/bench setup requirements
+2025-08-30 07:15:03,829 DEBUG /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade pip
+2025-08-30 07:15:10,095 LOG Installing frappe
+2025-08-30 07:15:10,099 DEBUG cd /home/kali/frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/apps/frappe 
+2025-08-30 07:15:25,458 WARNING cd /home/kali/frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/apps/frappe  executed with exit code 1
+2025-08-30 07:15:25,458 WARNING /home/kali/.local/bin/bench setup requirements executed with exit code 1
+2025-08-30 07:29:45,414 INFO /home/kali/.local/bin/bench setup requirements
+2025-08-30 07:29:45,430 DEBUG /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade pip
+2025-08-30 07:29:46,705 LOG Installing frappe
+2025-08-30 07:29:46,708 DEBUG cd /home/kali/frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/apps/frappe 
+2025-08-30 07:31:59,515 DEBUG cd /home/kali/frappe-bench/apps/frappe && yarn install --check-files
+2025-08-30 07:40:16,524 INFO /home/kali/.local/bin/bench doctor
+2025-08-30 07:41:38,185 INFO /home/kali/.local/bin/bench setup radis
+2025-08-30 07:41:38,208 WARNING /home/kali/.local/bin/bench setup radis executed with exit code 2
+2025-08-30 07:41:49,104 INFO /home/kali/.local/bin/bench setup redis
+2025-08-30 07:42:00,576 INFO /home/kali/.local/bin/bench start
+2025-08-30 07:42:00,590 WARNING /home/kali/.local/bin/bench start executed with exit code 1
+2025-08-30 07:45:19,974 INFO /home/kali/.local/bin/bench doctor
+2025-08-30 07:47:15,265 INFO /home/kali/.local/bin/bench setup redis
+2025-08-30 07:52:41,313 INFO /home/kali/.local/bin/bench doctor
+2025-08-30 07:56:03,649 INFO /home/kali/.local/bin/bench setup redis
+2025-08-30 07:56:16,636 INFO /home/kali/.local/bin/bench start
+2025-08-30 07:56:16,648 WARNING /home/kali/.local/bin/bench start executed with exit code 1
+2025-08-30 07:58:29,383 INFO /home/kali/.local/share/pipx/venvs/frappe-bench/bin/bench start
+2025-08-30 07:58:30,451 INFO /home/kali/.local/share/pipx/venvs/frappe-bench/bin/bench watch
+2025-08-30 07:58:30,612 INFO /home/kali/.local/share/pipx/venvs/frappe-bench/bin/bench serve --port 8000
+2025-08-30 07:58:30,634 INFO /home/kali/.local/share/pipx/venvs/frappe-bench/bin/bench schedule
+2025-08-30 07:58:30,730 INFO /home/kali/.local/share/pipx/venvs/frappe-bench/bin/bench worker
+2025-08-30 08:15:14,164 INFO /home/kali/.local/bin/bench get-app lms ./apps/lms
+2025-08-30 08:16:04,057 INFO App moved from apps/lms to archived/apps/lms-2025-08-30
+2025-08-30 08:16:04,072 LOG Getting lms
+2025-08-30 08:16:04,072 DEBUG cd ./apps && git clone https://github.com/frappe/lms.git --branch develop --depth 1 --origin upstream
+2025-08-30 08:16:36,599 LOG Installing lms
+2025-08-30 08:16:36,600 DEBUG cd /home/kali/frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/apps/lms 
+2025-08-30 08:16:51,713 WARNING cd /home/kali/frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/apps/lms  executed with exit code 1
+2025-08-30 08:16:51,713 WARNING /home/kali/.local/bin/bench get-app lms ./apps/lms executed with exit code 1
+2025-08-30 08:18:56,320 INFO /home/kali/.local/bin/bench --site your-site-name install-app lms
+2025-08-30 08:19:14,911 INFO /home/kali/.local/bin/bench get-app lms ./apps/lms
+2025-08-30 08:19:16,697 INFO App moved from apps/lms to archived/apps/lms-2025-08-30_1
+2025-08-30 08:19:16,710 LOG Getting lms
+2025-08-30 08:19:16,710 DEBUG cd ./apps && git clone https://github.com/frappe/lms.git --branch develop --depth 1 --origin upstream
+2025-08-30 08:19:29,812 LOG Installing lms
+2025-08-30 08:19:29,812 DEBUG cd /home/kali/frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/apps/lms 
+2025-08-30 08:20:43,709 WARNING cd /home/kali/frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/apps/lms  executed with exit code 1
+2025-08-30 08:20:43,711 WARNING /home/kali/.local/bin/bench get-app lms ./apps/lms executed with exit code 1
+2025-08-30 08:23:11,170 INFO /home/kali/.local/bin/bench --site lms.local install-app lms
+2025-08-30 08:23:49,146 INFO /home/kali/.local/bin/bench new-site lms.local
+2025-08-30 08:24:31,355 INFO /home/kali/.local/bin/bench new-site lms.local
+2025-08-30 08:30:59,016 INFO /home/kali/.local/bin/bench new-site lms.local
+2025-08-30 08:31:24,721 INFO /home/kali/.local/bin/bench new-site lms.local --force
+2025-08-30 08:33:12,930 INFO /home/kali/.local/bin/bench new-site lms.local --force
+2025-08-30 08:35:07,876 INFO /home/kali/.local/bin/bench new-site lms.local --force
+2025-08-30 08:38:54,703 INFO /home/kali/.local/bin/bench new-site lms.local --force --mariadb-root-username frappe_user --mariadb-root-password your_password
+2025-08-30 08:42:53,055 INFO /home/kali/.local/bin/bench --site lms.local install-app lms
+2025-08-30 09:58:43,599 INFO /home/kali/.local/bin/bench setup requirements
+2025-08-30 09:58:43,612 DEBUG /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade pip
+2025-08-30 09:58:45,008 LOG Installing frappe
+2025-08-30 09:58:45,011 DEBUG cd /home/kali/frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/apps/frappe 
+2025-08-30 09:58:52,669 DEBUG cd /home/kali/frappe-bench/apps/frappe && yarn install --check-files
+2025-08-30 09:59:12,834 LOG Installing lms
+2025-08-30 09:59:12,834 DEBUG cd /home/kali/frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/apps/lms 
+2025-08-30 10:00:20,124 WARNING cd /home/kali/frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/apps/lms  executed with exit code 1
+2025-08-30 10:00:20,125 WARNING /home/kali/.local/bin/bench setup requirements executed with exit code 1
+2025-08-30 10:33:46,559 INFO /home/kali/.local/bin/bench init --frappe-branch version-15 frappe-bench
+2025-08-30 10:33:46,696 DEBUG cd frappe-bench && python3 -m venv env
+2025-08-30 10:33:52,195 DEBUG cd frappe-bench && /home/kali/frappe-bench/frappe-bench/env/bin/python -m pip install --quiet --upgrade pip
+2025-08-30 10:34:02,236 DEBUG cd frappe-bench && /home/kali/frappe-bench/frappe-bench/env/bin/python -m pip install --quiet wheel
+2025-08-30 10:34:05,263 LOG Getting frappe
+2025-08-30 10:34:05,263 DEBUG cd frappe-bench/apps && git clone https://github.com/frappe/frappe.git --branch version-15 --depth 1 --origin upstream
+2025-08-30 10:34:12,495 LOG Installing frappe
+2025-08-30 10:34:12,498 DEBUG cd /home/kali/frappe-bench/frappe-bench && /home/kali/frappe-bench/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/frappe-bench/apps/frappe 
+2025-08-30 10:36:30,368 DEBUG cd /home/kali/frappe-bench/frappe-bench/apps/frappe && yarn install --check-files
+2025-08-30 10:37:24,323 DEBUG cd frappe-bench && bench build
+2025-08-30 10:38:47,075 LOG setting up backups
+2025-08-30 10:38:47,186 LOG backups were set up
+2025-08-30 10:38:47,187 INFO Bench frappe-bench initialized
+2025-08-30 10:39:20,259 INFO /home/kali/.local/bin/bench new-site mysite.localhost
+2025-08-30 10:41:37,046 INFO /home/kali/.local/bin/bench setup requirements
+2025-08-30 10:41:37,057 DEBUG /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade pip
+2025-08-30 10:41:38,543 LOG Installing frappe
+2025-08-30 10:41:38,546 DEBUG cd /home/kali/frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/apps/frappe 
+2025-08-30 10:41:45,846 DEBUG cd /home/kali/frappe-bench/apps/frappe && yarn install --check-files
+2025-08-30 10:41:57,869 LOG Installing lms
+2025-08-30 10:41:57,870 DEBUG cd /home/kali/frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/apps/lms 
+2025-08-30 10:43:06,656 WARNING cd /home/kali/frappe-bench && /home/kali/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/apps/lms  executed with exit code 1
+2025-08-30 10:43:06,656 WARNING /home/kali/.local/bin/bench setup requirements executed with exit code 1
+2025-08-30 11:20:06,362 INFO /home/kali/.local/bin/bench --site lms.local install-app lms
+2025-08-30 11:21:14,950 INFO /home/kali/.local/bin/bench start
+2025-08-30 11:21:14,960 WARNING /home/kali/.local/bin/bench start executed with exit code 1
+2025-08-30 11:22:02,555 INFO /home/kali/.local/bin/bench start
+2025-08-30 11:22:03,209 INFO /home/kali/.local/bin/bench serve --port 8000
+2025-08-30 11:22:03,309 INFO /home/kali/.local/bin/bench schedule
+2025-08-30 11:22:03,322 INFO /home/kali/.local/bin/bench worker
+2025-08-30 11:22:03,431 INFO /home/kali/.local/bin/bench watch
+2025-08-30 11:26:47,330 INFO /home/kali/.local/bin/bench restart
+2025-08-30 11:27:04,097 INFO /home/kali/.local/bin/bench restart
+2025-08-30 11:29:05,107 INFO /home/kali/.local/bin/bench --site lms.local list-apps
+2025-08-30 11:29:24,199 INFO /home/kali/.local/bin/bench start
+2025-08-30 11:29:25,070 INFO /home/kali/.local/bin/bench watch
+2025-08-30 11:29:25,093 INFO /home/kali/.local/bin/bench schedule
+2025-08-30 11:29:25,104 INFO /home/kali/.local/bin/bench serve --port 8000
+2025-08-30 11:29:25,203 INFO /home/kali/.local/bin/bench worker
+2025-08-30 11:48:16,260 INFO /home/kali/.local/share/pipx/venvs/frappe-bench/bin/bench --site lms.local set-admin-password newpassword
+2025-08-30 11:51:06,770 INFO /home/kali/.local/bin/bench build
+2025-08-30 12:11:08,752 INFO /home/kali/.local/bin/bench build --app lms
+2025-08-30 12:15:08,003 INFO /home/kali/.local/bin/bench restart
+2025-08-30 12:15:23,979 INFO /home/kali/.local/bin/bench start
+2025-08-30 12:15:25,462 INFO /home/kali/.local/bin/bench worker
+2025-08-30 12:15:25,479 INFO /home/kali/.local/bin/bench serve --port 8000
+2025-08-30 12:15:25,514 INFO /home/kali/.local/bin/bench watch
+2025-08-30 12:15:25,599 INFO /home/kali/.local/bin/bench schedule
+2025-08-31 01:19:24,294 INFO /home/kali/.local/bin/bench start
+2025-08-31 01:19:25,611 INFO /home/kali/.local/bin/bench watch
+2025-08-31 01:19:25,631 INFO /home/kali/.local/bin/bench worker
+2025-08-31 01:19:25,663 INFO /home/kali/.local/bin/bench schedule
+2025-08-31 01:19:25,746 INFO /home/kali/.local/bin/bench serve --port 8000

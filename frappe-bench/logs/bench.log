@@ -1,0 +1,15 @@
+2025-08-30 10:33:46,696 DEBUG cd frappe-bench && python3 -m venv env
+2025-08-30 10:33:52,195 DEBUG cd frappe-bench && /home/kali/frappe-bench/frappe-bench/env/bin/python -m pip install --quiet --upgrade pip
+2025-08-30 10:34:02,236 DEBUG cd frappe-bench && /home/kali/frappe-bench/frappe-bench/env/bin/python -m pip install --quiet wheel
+2025-08-30 10:34:05,263 LOG Getting frappe
+2025-08-30 10:34:05,263 DEBUG cd frappe-bench/apps && git clone https://github.com/frappe/frappe.git --branch version-15 --depth 1 --origin upstream
+2025-08-30 10:34:12,495 LOG Installing frappe
+2025-08-30 10:34:12,498 DEBUG cd /home/kali/frappe-bench/frappe-bench && /home/kali/frappe-bench/frappe-bench/env/bin/python -m pip install --quiet --upgrade -e /home/kali/frappe-bench/frappe-bench/apps/frappe 
+2025-08-30 10:36:30,368 DEBUG cd /home/kali/frappe-bench/frappe-bench/apps/frappe && yarn install --check-files
+2025-08-30 10:37:24,323 DEBUG cd frappe-bench && bench build
+2025-08-30 10:37:24,758 INFO /home/kali/frappe-bench/env/bin/bench build
+2025-08-30 10:38:47,075 LOG setting up backups
+2025-08-30 10:38:47,186 LOG backups were set up
+2025-08-30 10:38:47,187 INFO Bench frappe-bench initialized
+2025-08-30 12:00:34,194 INFO /home/kali/.local/bin/bench --verbose --site all backup
+2025-08-31 00:00:02,418 INFO /home/kali/.local/bin/bench --verbose --site all backup

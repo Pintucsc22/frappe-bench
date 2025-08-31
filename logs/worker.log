@@ -1,0 +1,211 @@
+2025-08-30 07:58:33,051 Worker rq:worker:f1cad10ae7b84f1582916006c153456e started with PID 61238, version 2.4.0
+2025-08-30 07:58:33,051 Subscribing to channel rq:pubsub:f1cad10ae7b84f1582916006c153456e
+2025-08-30 07:58:33,055 *** Listening on home-kali-frappe-bench:short, home-kali-frappe-bench:default, home-kali-frappe-bench:long...
+2025-08-30 07:58:33,057 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 07:58:33,063 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 07:58:33,067 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 08:12:03,201 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 08:12:03,209 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 08:12:03,215 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 08:25:33,312 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 08:25:33,319 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 08:25:33,322 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 08:39:03,467 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 08:39:03,476 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 08:39:03,485 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 08:52:33,558 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 08:52:33,566 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 08:52:33,573 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 09:06:03,662 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 09:06:03,670 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 09:06:03,674 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 09:19:33,857 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 09:19:33,869 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 09:19:33,874 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 09:33:03,990 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 09:33:03,995 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 09:33:03,996 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 09:46:34,101 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 09:46:34,111 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 09:46:34,121 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 09:58:58,912 Worker f1cad10ae7b84f1582916006c153456e [PID 61238]: warm shut down requested
+Traceback (most recent call last):
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/redis/connection.py", line 385, in connect_check_health
+    sock = self.retry.call_with_retry(
+        lambda: self._connect(), lambda error: self.disconnect(error)
+    )
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/redis/retry.py", line 87, in call_with_retry
+    return do()
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/redis/connection.py", line 386, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ~~~~~~~~~~~~~^^
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/redis/connection.py", line 797, in _connect
+    raise err
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/redis/connection.py", line 781, in _connect
+    sock.connect(socket_address)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kali/frappe-bench/apps/frappe/frappe/utils/bench_helper.py", line 48, in invoke
+    return super().invoke(ctx)
+           ~~~~~~~~~~~~~~^^^^^
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/click/core.py", line 1830, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/click/core.py", line 1226, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/click/core.py", line 794, in invoke
+    return callback(*args, **kwargs)
+  File "/home/kali/frappe-bench/apps/frappe/frappe/commands/scheduler.py", line 206, in start_worker
+    start_worker(
+    ~~~~~~~~~~~~^
+    	queue,
+     ^^^^^^
+    ...<4 lines>...
+    	strategy=strategy,
+     ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/kali/frappe-bench/apps/frappe/frappe/utils/background_jobs.py", line 352, in start_worker
+    worker.work(
+    ~~~~~~~~~~~^
+    	logging_level=logging_level,
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    	with_scheduler=False,
+     ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/rq/worker.py", line 646, in work
+    self.teardown()
+    ~~~~~~~~~~~~~^^
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/rq/worker.py", line 1147, in teardown
+    self.register_death()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/rq/worker.py", line 894, in register_death
+    p.execute()
+    ~~~~~~~~~^^
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/redis/client.py", line 1607, in execute
+    conn = self.connection_pool.get_connection()
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/redis/utils.py", line 191, in wrapper
+    return func(*args, **kwargs)
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/redis/connection.py", line 1530, in get_connection
+    connection.connect()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/redis/connection.py", line 379, in connect
+    self.connect_check_health(check_health=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/frappe-bench/env/lib/python3.13/site-packages/redis/connection.py", line 391, in connect_check_health
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:11000. Connection refused.
+
+Error 111 connecting to 127.0.0.1:11000. Connection refused.
+2025-08-30 11:22:04,769 Worker rq:worker:21db68ea608d47f78468afa6e3a8bb2f started with PID 180417, version 2.4.0
+2025-08-30 11:22:04,770 Subscribing to channel rq:pubsub:21db68ea608d47f78468afa6e3a8bb2f
+2025-08-30 11:22:04,773 *** Listening on home-kali-frappe-bench:short, home-kali-frappe-bench:default, home-kali-frappe-bench:long...
+2025-08-30 11:22:04,775 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 11:22:04,779 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 11:22:04,781 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 11:25:13,463 Worker 21db68ea608d47f78468afa6e3a8bb2f [PID 180417]: warm shut down requested
+2025-08-30 11:25:13,481 Unsubscribing from channel rq:pubsub:21db68ea608d47f78468afa6e3a8bb2f
+2025-08-30 11:29:26,359 Worker rq:worker:513c6c50a21f4b7b9cb1983b2878140e started with PID 184181, version 2.4.0
+2025-08-30 11:29:26,359 Subscribing to channel rq:pubsub:513c6c50a21f4b7b9cb1983b2878140e
+2025-08-30 11:29:26,391 *** Listening on home-kali-frappe-bench:short, home-kali-frappe-bench:default, home-kali-frappe-bench:long...
+2025-08-30 11:29:26,398 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 11:29:26,447 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 11:29:26,484 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 11:42:56,580 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 11:42:56,587 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 11:42:56,593 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 11:50:57,552 Worker 513c6c50a21f4b7b9cb1983b2878140e [PID 184181]: warm shut down requested
+2025-08-30 11:50:57,582 Unsubscribing from channel rq:pubsub:513c6c50a21f4b7b9cb1983b2878140e
+2025-08-30 12:15:27,644 Worker rq:worker:81415fb128b743fbb90ea7c7d775a2a1 started with PID 207128, version 2.4.0
+2025-08-30 12:15:27,645 Subscribing to channel rq:pubsub:81415fb128b743fbb90ea7c7d775a2a1
+2025-08-30 12:15:27,648 *** Listening on home-kali-frappe-bench:short, home-kali-frappe-bench:default, home-kali-frappe-bench:long...
+2025-08-30 12:15:27,649 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 12:15:27,655 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 12:15:27,658 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 12:28:57,748 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-30 12:28:57,755 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-30 12:28:57,765 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-30 12:41:56,163 Worker 81415fb128b743fbb90ea7c7d775a2a1 [PID 207128]: warm shut down requested
+2025-08-30 12:41:56,169 Unsubscribing from channel rq:pubsub:81415fb128b743fbb90ea7c7d775a2a1
+2025-08-31 01:19:28,376 Worker rq:worker:ad332ff9cb3b4354b665b6e923ab9483 started with PID 36915, version 2.4.0
+2025-08-31 01:19:28,383 Subscribing to channel rq:pubsub:ad332ff9cb3b4354b665b6e923ab9483
+2025-08-31 01:19:28,393 *** Listening on home-kali-frappe-bench:short, home-kali-frappe-bench:default, home-kali-frappe-bench:long...
+2025-08-31 01:19:28,398 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-31 01:19:28,419 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-31 01:19:28,449 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-31 01:32:59,048 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-31 01:32:59,301 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-31 01:32:59,307 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-31 01:46:29,448 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-31 01:46:29,457 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-31 01:46:29,461 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-31 01:59:59,572 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-31 01:59:59,582 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-31 01:59:59,589 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-31 02:13:29,665 Cleaning registries for queue: home-kali-frappe-bench:short
+2025-08-31 02:13:29,673 Cleaning registries for queue: home-kali-frappe-bench:default
+2025-08-31 02:13:29,680 Cleaning registries for queue: home-kali-frappe-bench:long
+2025-08-31 02:25:10,335 Worker ad332ff9cb3b4354b665b6e923ab9483 [PID 36915]: warm shut down requested
+Traceback (most recent call last):
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/redis/connection.py", line 385, in connect_check_health
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/redis/retry.py", line 87, in call_with_retry
+    return do()
+           ^^^^
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/redis/connection.py", line 386, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/redis/connection.py", line 797, in _connect
+    raise err
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/redis/connection.py", line 781, in _connect
+    sock.connect(socket_address)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kali/frappe-bench/apps/frappe/frappe/utils/bench_helper.py", line 48, in invoke
+    return super().invoke(ctx)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/click/core.py", line 1830, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/click/core.py", line 1226, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/click/core.py", line 794, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/frappe-bench/apps/frappe/frappe/commands/scheduler.py", line 206, in start_worker
+    start_worker(
+  File "/home/kali/frappe-bench/apps/frappe/frappe/utils/background_jobs.py", line 352, in start_worker
+    worker.work(
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/rq/worker.py", line 646, in work
+    self.teardown()
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/rq/worker.py", line 1147, in teardown
+    self.register_death()
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/rq/worker.py", line 894, in register_death
+    p.execute()
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/redis/client.py", line 1607, in execute
+    conn = self.connection_pool.get_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/redis/utils.py", line 191, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/redis/connection.py", line 1530, in get_connection
+    connection.connect()
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/redis/connection.py", line 379, in connect
+    self.connect_check_health(check_health=True)
+  File "/home/kali/frappe-bench/env/lib/python3.11/site-packages/redis/connection.py", line 391, in connect_check_health
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:11000. Connection refused.
+
+Error 111 connecting to 127.0.0.1:11000. Connection refused.

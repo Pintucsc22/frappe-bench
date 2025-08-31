@@ -1,0 +1,999 @@
+    1  apt list
+    2  sudo apt update && sudo apt upgrade -y
+    3  sudo apt install -y apt-transport-https ca-certificates curl gnupg lsb-release
+    4  curl -fsSL https://download.docker.com/linux/debian/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+    5  echo \\n  "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] \\n  https://download.docker.com/linux/debian \\n  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null\n
+    6  sudo vim /etc/apt/sources.list.d/docker.list
+    7  sudo apt install -y docker-ce docker-ce-cli containerd.io
+    8  sudo apt update --fix-missing
+    9  sudo apt update --fix-missing\nsudo apt install -y docker-ce docker-ce-cli containerd.io --fix-missing\n
+   10  sudo systemctl start docker
+   11  sudo systemctl enable docker\n
+   12  sudo systemctl status docker
+   13  wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg\nsudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/\nrm microsoft.gpg
+   14  curl -sSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
+   15  sudo install -o root -g root -m 644 microsoft.gpg /etc/apt/trusted.gpg.d/\nrm microsoft.gpg
+   16  sudo sh -c 'echo "deb [arch=amd64] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list'
+   17  sudo vim /etc/resolv.conf\n
+   18  sudo systemctl restart NetworkManager\nping packages.microsoft.com\n
+   19  ping github.com
+   20  sudo systemctl restart systemd-resolved
+   21  sudo nmcli con mod "$(nmcli -t -f name c show)" ipv4.dns "8.8.8.8 1.1.1.1"\nsudo nmcli con mod "$(nmcli -t -f name c show)" ipv4.ignore-auto-dns yes\nsudo nmcli con up "$(nmcli -t -f name c show)"\n
+   22  nmcli con show
+   23  sudo nmcli con mod "Wired connection 1" ipv4.dns "8.8.8.8 1.1.1.1"\nsudo nmcli con mod "Wired connection 1" ipv4.ignore-auto-dns yes
+   24  sudo nmcli con mod "Wired connection 1" ipv4.dns "8.8.8.8 1.1.1.1"\nsudo nmcli con mod "Wired connection 1" ipv4.ignore-auto-dns yes\n
+   25  sudo nmcli con down "Wired connection 1"\nsudo nmcli con up "Wired connection 1"\n
+   26  nmcli dev show | grep DNS\n
+   27  sudo systemctl restart NetworkManager
+   28  ping packages.microsoft.com\n
+   29  ping google.com
+   30  nmcli dev show | grep DNS
+   31  cat /etc/resolv.conf\n
+   32  dig google.com @8.8.8.8\n
+   33  sudo nmcli con mod "Wired connection 1" ipv4.dns "8.8.8.8 1.1.1.1"\nsudo nmcli con mod "Wired connection 1" ipv4.ignore-auto-dns yes\nsudo nmcli con up "Wired connection 1"\n
+   34  sudo chattr +i /etc/resolv.conf
+   35  cat /etc/resolv.conf\nping google.com\n
+   36  ping microsoft.com
+   37  sudo apt get update
+   38  echo 'net.ipv6.conf.all.disable_ipv6 = 1' | sudo tee /etc/sysctl.d/99-disable-ipv6.conf\necho 'net.ipv6.conf.default.disable_ipv6 = 1' | sudo tee -a /etc/sysctl.d/99-disable-ipv6.conf
+   39  sudo sysctl -p /etc/sysctl.d/99-disable-ipv6.conf
+   40  sudo reboot
+   41  mkdir kubectlPractice
+   42  docker login
+   43  docker login -u gituser1
+   44  docker build -t gituser1/chatapp-backend:latest .
+   45  docker push gituser1/chatapp-backend:latest
+   46  docker build -t gituser1/chatapp-frontend:latest .
+   47  docker push gituser1/chatapp-frontend:latest
+   48  kubectl create -f namespace.
+   49  cd k8
+   50  cd k8s
+   51  kubectl create -f namespace.yaml
+   52  kubectl get ns
+   53  sudo usermod -aG docker $USER
+   54  newgrp docker
+   55  mkdir -p src/app/admin-dashboard/[examId]/questions
+   56  cd '[examId]\n'
+   57  cd '[examId]'
+   58  sleep 10m
+   59  vim routes/questionRoutes.js
+   60  curl -H "Authorization: Bearer YOUR_JWT_TOKEN" \\n http://192.168.194.128:5000/api/exams/6825d93fbef7aabc7c680654/questions\n
+   61  curl -H "Authorization: Bearer yJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3MzE2NzMwLCJleHAiOjE3NDczMjAzMzB9.mEHWDz0bC5zKJyTocsbF0T7bcymKf0t8HfAj2ZwQqnI" \\n http://192.168.194.128:5000/api/exams/6825d93fbef7aabc7c680654/questions\n
+   62  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3MzE2NzMwLCJleHAiOjE3NDczMjAzMzB9.mEHWDz0bC5zKJyTocsbF0T7bcymKf0t8HfAj2ZwQqnI" \\n http://192.168.194.128:5000/api/exams/6825d93fbef7aabc7c680654/questions\n
+   63  curl -X POST http://192.168.194.128:5000/api/exams/YOUR_EXAM_ID/questions \\n  -H "Content-Type: application/json" \\n  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3MzE2NzMwLCJleHAiOjE3NDczMjAzMzB9.mEHWDz0bC5zKJyTocsbF0T7bcymKf0t8HfAj2ZwQqnI" \\n  -d '{"text":"Sample Question?", "options":["A","B","C","D"], "correctAnswer":"A"}'\n
+   64  curl -X DELETE http://192.168.194.128:5000/api/exams/594f55525f4558414d5f4944/questions/6825f2e1290f1cd72be1af12 \\n  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3MzE2NzMwLCJleHAiOjE3NDczMjAzMzB9.mEHWDz0bC5zKJyTocsbF0T7bcymKf0t8HfAj2ZwQqnI"\n
+   65  cd app
+   66  cd login
+   67  vum src/app/login/page.js
+   68  cd src/app/
+   69  mkdir user-dashboard
+   70  mkdir user-dashboard/[examId]
+   71  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU","userId":"68233b756564de8fdfd7e699" http://192.168.194.128:5000/api/auth/verify\n
+   72  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU" http://192.168.194.128:5000/api/auth/verify
+   73  curl -X POST -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU" http://192.168.194.128:5000/api/auth/verify\n
+   74  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." http://192.168.194.128:5000/api/exams\n
+   75  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU" http://192.168.194.128:5000/api/exams\n
+   76  vim src/app/user-dashboard/page.js
+   77  cd src/app/user-dashboard
+   78  mkdir page.js
+   79  rm page.js
+   80  rm -r page.js
+   81  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU" http://192.168.194.128:5000/api/questions/68248eebe0013f5c735f53da
+   82  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU" "http://192.168.194.128:5000/api/questions?examId=68248eebe0013f5c735f53da"\n
+   83  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU" http://192.168.194.128:5000/api/exams/68248eebe0013f5c735f53da/question
+   84  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU" http://192.168.194.128:5000/api/exams/68248eebe0013f5c735f53da/questions
+   85  curl -X POST http://192.168.194.128:5000/api/questions \\n  -H "Content-Type: application/json" \\n  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU" \\n  -d '{\n    "examId": "6825d93fbef7aabc7c680654",\n    "questionText": "What is 5 x 3?",\n    "options": ["8", "15", "10", "13"],\n    "correctAnswer": "15"\n  }'
+   86  cat questionRoutes.js
+   87  \cat controllers
+   88  \cat controllers/questionController.js
+   89  vim routes/examRoutes.js
+   90  curl -X POST http://192.168.194.128:5000/api/exams/6825d93fbef7aabc7c680654/questions \\n  -H "Content-Type: application/json" \\n  -H "Authorization: Bearer yJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU" \\n  -d '{\n    "questionText": "What is 5 x 3?",\n    "options": ["8", "15", "10", "13"],\n    "correctAnswer": "15"\n  }'
+   91  curl -X POST http://192.168.194.128:5000/api/exams/6825d93fbef7aabc7c680654/questions \\n  -H "Content-Type: application/json" \\n  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU" \\n  -d '{\n    "questionText": "What is 5 x 3?",\n    "options": ["8", "15", "10", "13"],\n    "correctAnswer": "15"\n  }'
+   92  curl -X POST http://192.168.194.128:5000/api/exams/6825d93fbef7aabc7c680654/questions \\n  -H "Content-Type: application/json" \\n  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU" \\n  -d '{\n    "text": "What is 5 x 3?",\n    "options": ["8", "15", "10", "13"],\n    "correctAnswer": "15"\n  }'\n
+   93  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU" \\nhttp://192.168.194.128:5000/api/exams/6825d93fbef7aabc7c680654/questions
+   94  cd online-exam-frontend/src/app
+   95  cd user-dashboard
+   96  vim src/app/login/page.js
+   97  cd online-exam-system/online-exam-frontend
+   98  vim src/app/admin-dashboard/\[examId\]/questions/page.js
+   99  curl -i http://192.168.194.128:5000/api/exams/68271756762ce70699f3e8db/questions
+  100  curl -i -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzc4ODYyLCJleHAiOjE3NDczODI0NjJ9.7Jf9PvN3UbYVHnTdTvFl1ijsNez5ajQiFgs0nceeZGU" http://192.168.194.128:5000/api/exams/68271756762ce70699f3e8db/questions
+  101  curl -X POST http://192.168.194.128:5000/api/auth/login \\n  -H "Content-Type: application/json" \\n  -d '{"email": "testuser@example.com", "password": "test1234"}'
+  102  curl -i -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3Mzk0MzA5LCJleHAiOjE3NDczOTc5MDl9._wM4Csz7z6AR-F6fAnsP6zwFYD_Mr7kY-Fdr7SNpW9g" http://192.168.194.128:5000/api/exams/68271756762ce70699f3e8db/questions
+  103  vim backend/controllers/questionController.js
+  104  vim backend/routes/questionRoutes.js
+  105  vim backend/models/Question.js
+  106  cat backend/models/Question.js
+  107  vim online-exam-frontend/src/app/admin-dashboard/\[examId\]/questions/page.js
+  108  cat online-exam-frontend/src/app/user-dashboard
+  109  vim backend/routes/examRoutes.js
+  110  cd online-exam-frontend/src/app/user-dashboard
+  111  vim \[examId\]/page.js
+  112  cat src/app/admin-dashboard/\[examId\]/questions/page.js
+  113  cat  online-exam-frontend/src/app/admin-dashboard/\[examId\]/questions/page.js
+  114  cat backend/routes/questionRoutes.js
+  115  cat backend/controllers/examController.j
+  116  cat backend/controllers/questionController.js
+  117  cd src/app/admin-dashboard
+  118  cat questions/ls
+  119  cat questions/page.js
+  120  vim src/app/user-dashboard/\[examId\]/page.js
+  121  cd \[examId\]
+  122  cd questions
+  123  curl -X POST http://192.168.194.128:5000/api/exams \\n  -H "Content-Type: application/json" \\n  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDE4MDM4LCJleHAiOjE3NDc0MjE2Mzh9.2oJ0RAaj4yprvL1oylVgU1eLA6P9MS_1q5-gp9l4h3E" \\n  -d '{\n    "title": "Sample Exam",\n    "description": "Debugging test exam",\n    "startTime": "2025-05-18T10:00:00Z",\n    "duration": 60\n  }'
+  124  curl -X POST http://192.168.194.128:5000/api/exams \\n  -H "Content-Type: application/json" \\n  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDIxOTU4LCJleHAiOjE3NDc0MjU1NTh9.e-Gh6GNgQpm7piSjwe-9LlBMEG54XCL9Ge7ZGDrFCWQ\\n  -d '{\n    "title": "Sample Exam",\n    "description": "Debugging test exam",\n    "startTime": "2025-05-18T10:00:00Z",\n    "duration": 60\n  }'
+  125  curl -X POST http://192.168.194.128:5000/api/exams \\n  -H "Content-Type: application/json" \\n  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDIxOTU4LCJleHAiOjE3NDc0MjU1NTh9.e-Gh6GNgQpm7piSjwe-9LlBMEG54XCL9Ge7ZGDrFCWQ"\\n  -d '{\n    "title": "Sample Exam",\n    "description": "Debugging test exam",\n    "startTime": "2025-05-18T10:00:00Z",\n    "duration": 60\n  }'
+  126  curl -X POST http://192.168.194.128:5000/api/exams \\n-H "Content-Type: application/json" \\n-H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDIxOTU4LCJleHAiOjE3NDc0MjU1NTh9.e-Gh6GNgQpm7piSjwe-9LlBMEG54XCL9Ge7ZGDrFCWQ" \\n-d '{\n  "title": "Test Exam After Update",\n  "description": "Check user field",\n  "startTime": "2025-05-18T10:00:00Z",\n  "duration": 60\n}'
+  127  ls ~/.local/share/Trash/files/
+  128  ls ~/.local/share/kali
+  129  ls ~/.local/share
+  130  cat package
+  131  cd Desktop/online-exam-system
+  132  curl -X POST http://192.168.194.128:5000/api/auth/login \\n  -H "Content-Type: application/json" \\n  -d '{"email": "testuser@example.com", "password": "test123"}'\n
+  133  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDA5NjA2LCJleHAiOjE3NDc0MTMyMDZ9.u758f1aY6ypBO6NWlAVGgb2LmkZw35W22T-x2zIjJ0A" http://192.168.194.128:5000/api/exams/6638f0dcbfc998dc7aece8df/questions\n
+  134  curl -H "Authorization: Bearer yJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDA5NjA2LCJleHAiOjE3NDc0MTMyMDZ9.u758f1aY6ypBO6NWlAVGgb2LmkZw35W22T-x2zIjJ0A" \\nhttp://192.168.194.128:5000/api/exams/6638f0dcbfc998dc7aece8df/questions
+  135  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDA5NjA2LCJleHAiOjE3NDc0MTMyMDZ9.u758f1aY6ypBO6NWlAVGgb2LmkZw35W22T-x2zIjJ0A" \\nhttp://192.168.194.128:5000/api/exams/6638f0dcbfc998dc7aece8df/questions
+  136  cat server.js
+  137  vim server.js
+  138  curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDA5NjA2LCJleHAiOjE3NDc0MTMyMDZ9.u758f1aY6ypBO6NWlAVGgb2LmkZw35W22T-x2zIjJ0A" \\nhttp://192.168.194.128:5000/api/exams
+  139  cat app.js
+  140  cd online-exam-frontend/src/app/admin-dashboard
+  141  cat \[examId\]/page.js
+  142  cat \[examId\]/questions/page.js
+  143  cat routes/examRoutes.js
+  144  cat online-exam-frontend/src/app/admin-dashboard/page.js
+  145  vim backend/controllers/examController.js
+  146  curl -i http://192.168.194.128:5000/api/exams
+  147  curl -i -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDA5NjA2LCJleHAiOjE3NDc0MTMyMDZ9.u758f1aY6ypBO6NWlAVGgb2LmkZw35W22T-x2zIjJ0A" http://192.168.194.128:5000/api/exams
+  148  cd middleware
+  149  vim authMiddleware.js
+  150  cat authMiddleware.js
+  151  vim controllers/examController.js
+  152  curl -i -H "Authorization: Bearer yJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDA5NjA2LCJleHAiOjE3NDc0MTMyMDZ9.u758f1aY6ypBO6NWlAVGgb2LmkZw35W22T-x2zIjJ0A" http://192.168.194.128:5000/api/exams
+  153  curl -i -H "Authorization: Bearer yJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDE4MDM4LCJleHAiOjE3NDc0MjE2Mzh9.2oJ0RAaj4yprvL1oylVgU1eLA6P9MS_1q5-gp9l4h3E" http://192.168.194.128:5000/api/exams
+  154  curl -i -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDE4MDM4LCJleHAiOjE3NDc0MjE2Mzh9.2oJ0RAaj4yprvL1oylVgU1eLA6P9MS_1q5-gp9l4h3E" http://192.168.194.128:5000/api/exams
+  155  curl -i -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDE4MDM4LCJleHAiOjE3NDc0MjE2Mzh9.2oJ0RAaj4yprvL1oylVgU1eLA6P9MS_1q5-gp9l4h3E" \\nhttp://192.168.194.128:5000/api/exams\n
+  156  mongo
+  157  curl -X POST http://192.168.194.128:5000/api/exams \\n  -H "Content-Type: application/json" \\n  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIzM2I3NTY1NjRkZThmZGZkN2U2OTkiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzQ3NDE4MDM4LCJleHAiOjE3NDc0MjE2Mzh9.2oJ0RAaj4yprvL1oylVgU1eLA6P9MS_1q5-gp9l4h3E" \\n  -d '{\n    "title": "Sample Exam",\n    "description": "This is a test exam",\n    "startTime": "2025-05-17T10:00:00Z",\n    "duration": 60\n  }'
+  158  cat controllers/examController.js
+  159  cat backend/controllers/examController.js
+  160  cat backend/routes/examRoutes.js
+  161  vim backend/controllers/examController.js 
+  162  curl -X POST http://192.168.194.128:5000/api/auth/login \\n  -H "Content-Type: application/json" \\n  -d '{"email": "testuser@example.com", "password": "test1234"}'\n
+  163  cat backend/controllers/examController.js 
+  164  cat backend/middleware/authMiddleware.js
+  165  cat backend/models/Exam.js
+  166  vim backend/models/Exam.js
+  167  git branch -m main
+  168  git rm --cached -f online-exam-frontend
+  169  git commit -m "Remove frontend folder from main repo to avoid nested repo issue"
+  170  git remote add origin https://github.com/Pintucsc22/online-exam-backend.git
+  171  https://github.com/Pintucsc22/online-exam-backend
+  172  git remote set-url origin https://github.com/Pintucsc22/online-exam-backend.git
+  173  git commit -m "Initial commit - frontend code with dashboard and login"
+  174  git remote add origin https://github.com/Pintucsc22/online-exam-frontend.git
+  175  git add online-exam-frontend\ngit commit -m "Add frontend code to main repository"\n
+  176  git commit -m "Initial commit with backend and frontend"
+  177  git remote add origin https://github.com/Pintucsc22/online-exam-system.git
+  178  git remote set-url origin https://github.com/Pintucsc22/online-exam-system.git
+  179  mv README.MD README.md
+  180  git commit -m "Add project README"
+  181  git push
+  182  mkdir first-project
+  183  ls -al online-exam-frontend\n
+  184  cp -r online-exam-system ~/Desktop
+  185  git add online-exam-frontend/*
+  186  git rm --cached online-exam-frontend
+  187  rm -rf online-exam-frontend/.git
+  188  git add online-exam-frontend
+  189  git commit -m "Remove frontend submodule and add as normal folder"
+  190  rm -r Online-Exam-System
+  191  y
+  192  git clone https://github.com/Pintucsc22/Online-Exam-System.git
+  193  docker build -t online-exam-backend
+  194  docker run -d -p 5000:5000 --name online-exam-backend-container online-exam-backend
+  195  docker run -d -p 3000:80 online-exam-frontend
+  196  cd myprojects/online-exam-system/online-exam-frontend
+  197  cd Online-Exam-System/backend
+  198  docker run -d -p 5000:5000 --name online-exam-backend 
+  199  docker run -d -p 5000:5000 --name online-exam-backend online-exam-system
+  200  docker run -d -p 5000:5000 --name online-exam-backend online-exam-system .
+  201  docker run -d -p 5000:5000 online-exam-backend .
+  202  chmod -R +x *.js
+  203  docker rm online-exam-backend-container
+  204  cd myprojects/online-exam-system/backend
+  205  cat Dockerfile 
+  206  docker rm ef7c6a157a24
+  207  docker rm 2459bf40055f
+  208  docker run -d --name online-exam-backend-container -p 5000:5000 online-exam-backend
+  209  docker logs online-exam-backend-container
+  210  docker rm -f online-exam-backend-container
+  211  docker rmi 4a1bac92875b
+  212  docker run -d \\n  --name online-exam-backend-container \\n  --network exam-network \\n  -p 5000:5000 \\n  online-exam-backend
+  213  docker rm -f online-exam-backend-container mongo-db
+  214  docker network create exam-network
+  215  docker rm 9ae5359c9b08
+  216  docker run -d \\n  --name mongo-db \\n  --network exam-network \\n  -p 27017:27018 \\n  mongo
+  217  docker rm fa5257543393
+  218  docker run -d \\n  --name mongo-db \\n  --network exam-network \\n  -p 27017:27017 \\n  mongo
+  219  docker build -t online-exam-backend .\n
+  220  chmod 777 .env
+  221  docker run -d \\n  --name online-exam-backend-container \\n  -p 5000:5000 \\n  --env-file backend/.env \\n  online-exam-backend
+  222  docker run -d \\n  --name online-exam-backend-container \\n  -p 5000:5000 \\n  --env-file .env \\n  online-exam-backend
+  223  docker -ps -a
+  224  docker -ps
+  225  docker rm 4ad1d
+  226  docker rm d5aedff991bf
+  227  docker run -d \\n  --name online-exam-backend-container \\n  -p 5000:5000 \\n  --env-file .env \\n  online-exam-backend\n
+  228  docker logs -f online-exam-backend-container
+  229  docker network ls
+  230  sudo systemctl stop mongo
+  231  sudo systemctl stop mongosh
+  232  sudo kill 866
+  233  docker rm da97
+  234  docker rm 6be17
+  235  docker run -d --name mongo-db --network exam-network -p 27017:27017 mongo
+  236  vim .env
+  237  docker rmi e182b33f6c2a
+  238  docker rmi ec67c4633508
+  239  docker run -d --name online-exam-backend-container --network exam-network -p 5000:5000 --env-file .env online-exam-backend
+  240  npm run build
+  241  vim Dockerfile
+  242  docker rmi 9156f398f117
+  243  curl -X POST http://192.168.194.128:5000/api/auth/register \\n  -H "Content-Type: application/json" \\n  -d '{"name":"Test User","email":"adminuser@example.com","password":"admin1234"}'
+  244  la
+  245  cd dashboard
+  246  vim page.js
+  247  cat user.js
+  248  cat authController.js
+  249  vim authController.js
+  250  cd admin-dashboard
+  251  cat User.js
+  252  cat page.js
+  253  cd src/app
+  254  cat dashboard/page.js
+  255  docker build -t online-exam-backend .
+  256  docker build -t online-exam-frontend .
+  257  docker stop f32512c3d9b1
+  258  docker stop 07997827dc50
+  259  docker rm f32512c3d9b1
+  260  docker rm 07997827dc50
+  261  docker run -d -p 5000:5000 --name online-exam-backend online-exam-backend
+  262  docker stop 32bea142a29a
+  263  docker rm 32bea142a29a
+  264  docker run -d --name online-exam-backend-container --network exam-network -p 5000:5000 --env-file .env online-exam-backend\n
+  265  cd online-exam-frontend
+  266  docker run -d -p 3000:3000 --name online-exam-frontend-container online-exam-frontend
+  267  git commit -m "1st updated project commit"
+  268  docker stop eb14291a3fc0
+  269  docker stop dbfac19ebe54
+  270  docker rm dbfac19ebe54
+  271  docker rm eb14291a3fc0
+  272  docker --version
+  273  sudo apt install docker-compose
+  274  sudo curl -L "https://github.com/docker/compose/releases/download/v2.20.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+  275  sudo chmod +x /usr/local/bin/docker-compose
+  276  docker-compose --version
+  277  vim docker-compose.yml
+  278  cat .env
+  279  docker stop 1c4e4dd1ee68
+  280  docker rm 1c4e4dd1ee68
+  281  cd first-project
+  282  cd Online-Exam-System
+  283  curl -X POST http://localhost:5000/api/auth/register \\n  -H "Content-Type: application/json" \\n  -d '{\n    "username": "adminuser",\n    "email": "adminuser@example.com",\n    "password": "Admin1234"\n  }'
+  284  docker logs online-exam-backend
+  285  curl -X POST http://localhost:5000/api/auth/register \\n  -H "Content-Type: application/json" \\n  -d '{\n    "name": "adminuser",\n    "email": "adminuser@example.com",\n    "password": "admin1234"\n  }'\n
+  286  vim README.MD
+  287  rm README.MD
+  288  git checkout -b docker-compose
+  289  git commit -m "Add Docker Compose setup instructions to README"
+  290  sudo apt install openjdk-11-jdk -y
+  291  java -version
+  292  wget -q -O - https://pkg.jenkins.io/debian/jenkins.io.key | sudo apt-key add -\nsudo sh -c 'echo deb https://pkg.jenkins.io/debian binary/ > /etc/apt/sources.list.d/jenkins.list'
+  293  curl -fsSL https://pkg.jenkins.io/debian/jenkins.io-2023.key | sudo tee \\n  /usr/share/keyrings/jenkins-keyring.asc > /dev/null
+  294  echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \\n  https://pkg.jenkins.io/debian binary/" | \\n  sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
+  295  sudo apt install jenkins -y
+  296  sudo systemctl start jenkins
+  297  sudo sysctl fs.inotify.max_user_watches=524288
+  305  docker rm c6ee2e302755
+  306  docker run -d --name sonarqube \\n  -p 9000:9000 \\n  -e SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true \\n  sonarqube:latest
+  309  docker rmi 5f724399f620
+  310  docker rmi c2981066e1db
+  317  sudo kill 832
+  322  ls 
+  329  cd src\
+  332  ls al
+  335  mkdir src/components src/pages src/services\n
+  337  mkdir src/components src/pages src/services
+  341  cd components
+  342  vim QRScanner.js
+  347  vim QRScannerPage.js
+  351  cat App.
+  354  cat  App.js
+  369  curl -X POST http://localhost:5000/api/register \\n-H "Content-Type: application/json" \\n-d '{"name":"John Doe", "roll":"CS101"}'
+  374  mkdir src
+  377  vim App.js
+  381  cat package.json
+  382  cd ~/Desktop/smart-attendance-system\nrm -rf frontend\n
+  383  npx create-react-app frontend
+  385  npm i --package-lock-only
+  386  cd ~/Desktop/smart-attendance-system/frontend\n
+  387  npm install\n
+  389  npm start\n
+  392  npm install react-qr-reader
+  393  npm install @blackbox-vision/react-qr-reader
+  395  vim package.json
+  399  mkdir smart-attendance-system\ncd smart-attendance-system\nmkdir backend frontend\n
+  400  cd backend\nnpm init -y\n
+  401  npm install express mongoose body-parser cors qrcode\n
+  402  vim app.js
+  404  cat
+  406  mkdir models\ncd models\n
+  407  touch Student.js
+  408  vim Student.js
+  409  touch Attendance.js
+  411  vim Attendance.js
+  413  sudo systemctl status mongodb
+  425  mongod --version
+  426  mongod --dbpath /var/lib/mongodb\n
+  430  sudo kill 830
+  436  sudo rm -rf /var/lib/mongodb/*
+  437  sudo chown -R $(whoami) /var/lib/mongodb
+  438  mongod --dbpath /var/lib/mongodb
+  440  mongod --version\n
+  442  mongodb
+  444  docker start 200~a7c5f35e6c6d
+  445  docker start a7c5f35e6c6d
+  446  docker run a7c5f35e6c6d
+  447  sudo apt-get purge mongodb mongodb-server mongodb-server-core mongodb-clients\nsudo apt-get autoremove\n
+  448  wget -qO - https://www.mongodb.org/static/pgp/server-7.0.asc | sudo apt-key add -\n
+  449  curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | sudo gpg --dearmor -o /usr/share/keyrings/mongodb-archive-keyring.gpg\n
+  450  echo "deb [arch=amd64 signed-by=/usr/share/keyrings/mongodb-archive-keyring.gpg] https://repo.mongodb.org/apt/debian bookworm/mongodb-org/7.0 main" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+  451  sudo apt-get update\nsudo apt-get install -y mongodb-org\n
+  457  mongod
+  461  sudo systemctl enable mongod
+  462  sudo systemctl status mongod
+  464  ulimit -n
+  465  ulimit -n 6553
+  469  docker rmi a7c5f35e6c6d
+  470  docker rmi 798c9b5c82b5
+  471  docker ps -al
+  473  docker rm c60830b864c
+  474  docker rm 47dbbf04edc0
+  475  docker rm fffe33a7a3c3
+  476  docker rm 9eaf74ebd08c
+  488  sudo vim /etc/security/limits.conf\n
+  489  sudo cat /etc/security/limits.conf\n
+  491  sudo vim /etc/pam.d/common-session
+  492  sudo cat /etc/pam.d/common-session
+  493  reboot
+  495  ulimit -n\n
+  496  sudo systemctl edit mongod
+  497  sudo systemctl daemon-reexec\nsudo systemctl daemon-reload\nsudo systemctl restart mongod\n
+  498  sudo journalctl -u mongod --no-pager --since "5 minutes ago"
+  500  sudo vim /etc/mongod.conf
+  501  sudo cat /etc/mongod.conf
+  502  sudo systemctl daemon-reexec\nsudo systemctl daemon-reload\n
+  503  sudo systemctl restart mongod
+  507  cd smart-attendance-system
+  511  node index.js\n
+  515  node app.js
+  517  sudo kill 20703
+  518  sudo lsof -i :27017
+  520  cd myprojects/online-exam-system
+  529  sudo lsof -i :5000\n
+  530  curl http://localhost:5000/api/attendance
+  536  sudo lsof -i :27017\n
+  537  sudo kill 894
+  543  cd first-project/Online-Exam-System
+  547  uname -r
+  548  lsbrelease -a
+  549  lsb release -a
+  551  awk
+  556  cd myprojects/One-Click-Pick
+  558  cd images
+  560  mv Screenshot\ 2025-06-23\ 202943.png logo.png
+  603  docker stop 85511b
+  604  docker stop 1e1414c4b38e
+  605  docker stop 98756c24b8be
+  612  docker stop 42c9ef2521e7
+  613  docker stop 85511bf90829
+  614  docker stop 1e1414c4b38e 98756c24b8be
+  625  docker stop 42c9ef2521e 85511bf90829 1e1414c4b38e 98756c24b8be
+  629  git --version
+  635  git config --list
+  638  git commit -m "Add HTML & CSS"
+  642  git remote --v
+  643  git remote add origin https://github.com/Pintucsc22/one-click-pick.git
+  652  git commit -m "Updated README.md"
+  655  git push origin docker-compose
+  657  git pull origin main --no-rebase
+  661  docker stop 42c9ef2521e7 85511bf90829 1e1414c4b38e 849a2d55748f
+  664  echo "# Javascript-practice" >> README.md
+  667  git commit -m "First Commit"
+  670  git remote add origin https://github.com/Pintucsc22/Javascript-practice.git
+  673  docker stop 42c9ef2521e7 85511bf90829 1e1414c4b38e 98756c24b8be
+  675  code
+  680  git add README.md
+  684  git add images
+  691  git remote set-url origin https://github.com/Pintucsc22/Rock-Paper-Scissors
+  693  git remote set-url origin https://github.com/Pintucsc22/Rock-Paper-Scissors.git
+  695  git remote -v
+  698  git commit "First Commit for Rock Paper Scissors Game"
+  699  git commit -m "First Commit for Rock Paper Scissors Game"
+  701  git add style.css
+  702  git add index.html
+  703  git add first.js
+  706  git push origin
+  707  git pull origin main --allow-unrelated-histories
+  708  git pull origin main --allow-unrelated-histories --no-rebase
+  726  npm install bcrypt
+  728  npm install bcrypt nodemailer
+  730  npm install nodemailer bcrypt mongoose
+  734  wget https://dl.pstmn.io/download/latest/linux -O postman.tar.gz
+  735  sudo tar -xvzf postman.tar.gz -C /opt/
+  736  sudo ln -s /opt/Postman/Postman /usr/bin/postman
+  737  postman
+  742  ls backend
+  744  ls fronend
+  747  ls con
+  748  ls config
+  750  cd config
+  756  mkdir Jenkinsfile
+  757  rm -r Jenkinsfile
+  758  touch Jenkinsfile
+  759  touch Dockerfile
+  760  docker build -t ForgeFlow-app .
+  769  rm -r fronend
+  770  docker build -t forgeflow-app .
+  792  docker-compose down --volumes --remove-orphans
+  793  docker-compose build
+  794  docker-compose up
+  795  sudo usermod -aG docker jenkins
+  796  sudo systemctl restart docker
+  798  sudo su - jenkins
+  803  git commit -m "Updare .gitignore and README.md"
+  804  git push origin main
+  809  npm init -y
+  811  npm install express cors dotenv mongoose
+  823  mkdir contollers models config
+  826  mkdir fronend
+  827  cd fronend
+  828  mkdir pages components styles
+  829  touch tailwind.config.js
+  830  npm init
+  833  npm install @heroicons/react
+  841  git remote add origin https://github.com/Pintucsc22/forgeflow.git
+  842  touch .gitignore
+  845  git rm -r --cached node_modules
+  846  git commit -m "Initial commit with Docker Compose and Jenkinsfile"
+  851  sudo systemctl restart jenkins\n
+  852  git add Jenkinsfile\ngit commit -m "Add Jenkinsfile for CI"\ngit push origin main\n
+  856  sudo systemctl start monogodb\n
+  857  sudo systemctl start  mongod
+  866  docker images f5ddd61c81d9
+  867  docker rmi f5ddd61c81d9
+  868  docker rmi e889cc505cfe
+  869  docker rmi 0acf5a149de3 aa118065e72d 78fa000f1a2
+  871  docker rmi 39e9eb107787 aa67c44ae9d5 f96db9dd661c 231fde223f40 bd57660aa6ab 4a31276c8bc3 9fcc6fa5f85c b9ad98f2b464 d8aa7b56bf12
+  874  docker rmi 39e9eb107787
+  876  docker kill bb6d115828b 4a342148da46
+  877  docker rm bb6d115828b7
+  878  docker rm 4a34
+  882  docker rmi 39e9eb107787 231fde223f40 30dae831ea4e 93f6d810c6e9 
+  886  sudo apt-get update && sudo apt-get install -y gnupg software-properties-common curl\ncurl -fsSL https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+  887  echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+  888  sudo apt update\nsudo apt install terraform\n
+  889  terrafrom --version
+  890  terraform --version
+  905  git commmit -m "Update README.md with terraform"
+  906  git commit -m "Update README.md with terraform"
+  912  git add main.tf
+  915  git commit -m "Update README.md with updated terraform "
+  918  git commit -m "Update Screenshort"
+  923  cd Desktop/ForgeFlow
+  925  mkdir terraform-docker-task\ncd terraform-docker-task
+  927  terraform init | tee terraform-init.log
+  928  terraform plan | tee terraform-plan.log
+  929  terraform apply | tee terraform-apply.log
+  937  s images
+  938  ls images
+  942  terraform init
+  943  terraform apply
+  944  terraform destroy
+  949  pwd ec2.pem
+  957  mkdir script
+  958  cd script
+  981  cd Desktop/script
+  984  rm monitor.sh
+  987  chmod + monitor.sh
+  989  chmod +x monitor.sh
+  992  vim monitor.sh
+  993  cat monitor.sh
+  994  ./monitor.sh
+  995  cat system_monitor.csv
+  997  cat full_system_monitor.csv
+  998  which httpd
+  999  sudo apt install apache2 -y
+ 1000  sudo systemctl start apache2
+ 1001  sudo systemctl status apache2
+ 1003  cd /var/www/html
+ 1007  sudo rm /var/www/html/index.nginx-debian.html
+ 1008  rm index.html
+ 1009  vim mytest.html
+ 1010  cat mytest.html
+ 1012  touch mytest.html
+ 1013  sudo vim test.html
+ 1014  curl ifconfig.me
+ 1037  docker ps 
+ 1039  docker rm 8202337b13ee
+ 1042  code -version
+ 1044  sudo dpkg -i ~/Downloads/code_*.deb\nsudo apt-get install -f\n
+ 1049  ls ~/Downloads/code*.deb\n
+ 1050  wget -O ~/Downloads/vscode.deb https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-x64
+ 1051  sudo dpkg -i ~/Downloads/vscode.deb\nsudo apt-get install -f\n
+ 1052  rm ~/Downloads/vscode.deb
+ 1053  wget -O ~/Downloads/vscode.deb https://update.code.visualstudio.com/latest/linux-deb-x64/stable --no-check-certificate
+ 1054  sudo apt remove code
+ 1055  wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg\nsudo install -o root -g root -m 644 packages.microsoft.gpg /usr/share/keyrings/\nsudo sh -c 'echo "deb [arch=amd64 signed-by=/usr/share/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list'\nsudo apt update\n
+ 1056  wget -qO - https://www.mongodb.org/static/pgp/server-6.0.asc | sudo apt-key add -
+ 1057  curl -fsSL https://www.mongodb.org/static/pgp/server-6.0.asc | sudo tee /usr/share/keyrings/mongodb-archive-keyring.gpg > /dev/null\n
+ 1060  deb [arch=amd64 signed-by=/usr/share/keyrings/mongodb-archive-keyring.gpg] https://repo.mongodb.org/apt/debian bookworm/mongodb-org/6.0 main
+ 1063  sudo vim  /etc/apt/sources.list.d/mongodb-org-6.0.list
+ 1064  sudo vim /etc/apt/sources.list.d/mongodb-org-7.0.list
+ 1066  sudo rm /etc/apt/sources.list.d/mongodb-org-6.0.list
+ 1068  curl -fsSL https://pgp.mongodb.com/server-7.0.asc | sudo tee /usr/share/keyrings/mongodb-server-7.0.gpg > /dev/null
+ 1069  sudo rm /etc/apt/sources.list.d/hashicorp.list\nsudo apt update\n
+ 1070  sudo rm /usr/share/keyrings/mongodb-server-7.0.gpg
+ 1071  curl -fsSL https://pgp.mongodb.com/server-7.0.asc | gpg --dearmor | sudo tee /usr/share/keyrings/mongodb-server-7.0.gpg > /dev/null
+ 1072  cat /etc/apt/sources.list.d/mongodb-org-7.0.list
+ 1073  sudo vim /etc/apt/sources.list.d/mongodb-org-7.0.list\n
+ 1075  sudo apt clean\nsudo apt autoremove
+ 1079  sudo apt update
+ 1081  sudo install code
+ 1082  sudo apt install code
+ 1083  code --version
+ 1084  code --list-extensions
+ 1099  curl -X POST http://localhost:5000/api/mcq/689d3bfa38c789f55a407002/mcqs \\n  -H "Content-Type: application/json" \\n  -H "Authorization:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJUNzAwNjMxIiwicm9sZSI6InRlYWNoZXIiLCJpYXQiOjE3NTUxMzQ5MzAsImV4cCI6MTc1NTIyMTMzMH0.jm4JWAZsWHzX8xVKMTvIQbzPUKixfJP0XMOYZpemB4U" \\n  -d '{\n        "question": "What is 2 + 2?",\n        "options": {\n          "A": "3",\n          "B": "4",\n          "C": "5",\n          "D": "6"\n        },\n        "correctOption": "B"\n      }'
+ 1100  curl -X POST http://localhost:5000/api/mcq/689d3bfa38c789f55a407002/mcqs \\n  -H "Content-Type: application/json" \\n  -H "Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJUNzAwNjMxIiwicm9sZSI6InRlYWNoZXIiLCJpYXQiOjE3NTUxMzQ5MzAsImV4cCI6MTc1NTIyMTMzMH0.jm4JWAZsWHzX8xVKMTvIQbzPUKixfJP0XMOYZpemB4U" \\n  -d '{\n        "question": "What is 2 + 2?",\n        "options": {\n          "A": "3",\n          "B": "4",\n          "C": "5",\n          "D": "6"\n        },\n        "correctOption": "B"\n      }'
+ 1101  curl -X POST http://localhost:5000/api/mcq/689d3bfa38c789f55a407002/mcqs \\n  -H "Content-Type: application/json" \\n  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJUNzAwNjMxIiwicm9sZSI6InRlYWNoZXIiLCJpYXQiOjE3NTUxMzQ5MzAsImV4cCI6MTc1NTIyMTMzMH0.jm4JWAZsWHzX8xVKMTvIQbzPUKixfJP0XMOYZpemB4U" \\n  -d '{\n        "question": "What is 2 + 2?",\n        "options": ["3", "4", "5", "6"],\n        "correctOption": "B"\n      }'\n
+ 1104  docker kill a5989d08054a
+ 1105  docker rm a5989d08054a
+ 1106  docker run -d --name=netdata \\n  -p 19999:19999 \\n  --cap-add SYS_PTRACE \\n  --security-opt apparmor=unconfined \\n  -v /var/run/docker.sock:/var/run/docker.sock:ro \\n  -v netdataconfig:/etc/netdata \\n  -v netdatalib:/var/lib/netdata \\n  -v netdatacache:/var/cache/netdata \\n  netdata/netdata\n
+ 1108  docker exec -it netdata bash
+ 1109  docker stop 4e5a8abe9a3c eb844844b45f
+ 1110  docker rm 4e5a8abe9a3c eb844844b45f
+ 1111  docker run -d --name=netdata \\n  -p 19999:19999 \\n  --cap-add SYS_PTRACE \\n  --security-opt apparmor=unconfined \\n  -v /var/run/docker.sock:/var/run/docker.sock:ro \\n  -v netdataconfig:/etc/netdata \\n  -v netdatalib:/var/lib/netdata \\n  -v netdatacache:/var/cache/netdata \\n  -e DOCKER_MONITORING="yes" \\n  netdata/netdata\n
+ 1115  docker run -d --name=netdata \\n  -p 19999:19999 \\n  --cap-add SYS_PTRACE \\n  --security-opt apparmor=unconfined \\n  netdata/netdata\n
+ 1117  mkdir Netdata-Monitoring-Task7
+ 1118  rm Netdata-Monitoring-Task7
+ 1119  rm -r Netdata-Monitoring-Task7
+ 1120  mkdir Netdata-Monitoring
+ 1121  cd Netdata-Monitoring
+ 1123  mkdir Screenshots
+ 1125  vim README.md
+ 1128  git remote add origin https://github.com/Pintucsc22/netdata_monitoring.git
+ 1137  git commit -m "update README.md"
+ 1140  docker stop df7273160976
+ 1142  docker rm df7273160976
+ 1143  docker rmi a9c03d66a39f 798c9b5c82b5
+ 1146  GET http://localhost:5000/api/users/S705196\nHeaders: Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJUNzAwNjMxIiwicm9sZSI6InRlYWNoZXIiLCJpYXQiOjE3NTUxOTMxMTEsImV4cCI6MTc1NTI3OTUxMX0.h35mGGqfdPNzz72FhqPsCsSwxB_9j8Z28Hl1yuUrFpE
+ 1160  git remote add origin https://github.com/Pintucsc22/HelloJavaMaven.git
+ 1161  git commit -m "Initial Commit"
+ 1166  git commit -m "README.md"
+ 1170  mkdir hello-java-maven
+ 1174  mv Desktop/hello-java-maven /var/lib/jenkins/workspace
+ 1175  sudo mv Desktop/hello-java-maven /var/lib/jenkins/workspace
+ 1176  cd /var/lib/jenkins/workspace/
+ 1178  mv hello-java-maven HelloJavaMaven
+ 1179  sudo mv hello-java-maven HelloJavaMaven
+ 1181  tree
+ 1182  cd HelloJavaMaven
+ 1186  mv pom.xml ..
+ 1187  sudo mv pom.xml ..
+ 1190  cd hello-java-maven
+ 1191  sudo mv src ..
+ 1194  rm -r hello-java-maven
+ 1196  sudo rm -r hello-java-maven
+ 1200  mv HelloJavaMaven /home/kali/Desktop
+ 1201  sudo mv HelloJavaMaven /home/kali/Desktop
+ 1203  cd Desktop/HelloJavaMaven
+ 1206  pwd
+ 1210  sudo chown -R kali:kali HelloJavaMaven
+ 1211  ls -l
+ 1213  cd bengaldigexam
+ 1218  curl -H "Authorization: Bearer <token>" http://localhost:5000/api/student/exam/689f7eb5ebb1ab6199779b1f
+ 1219  curl http://localhost:5000/api/student/exam/689f7eb5ebb1ab6199779b1f
+ 1228  cd ForgeFlow
+ 1231  cd Rock-Paper-Scissors
+ 1232  cat README.md
+ 1238  cd bengaldigexam/frontend
+ 1239  cd Desktop/bengaldigexam/frontend
+ 1242  curl -X POST http://localhost:5000/api/auth/login -H "Content-Type: application/json" -d '{"email":"pintugarai.csc22@gmail.com","password":"Password"}'
+ 1245  cd Desktop/bengaldigexam/backend
+ 1258  curl -X POST http://localhost:5000/api/auth/login \\n-H "Content-Type: application/json" \\n-d '{"email":"pintugarai.csc22@gmail.com","password":"Password"}'\n
+ 1260  cd Desktop/DigitalExamTiger
+ 1264  npx create-react-app
+ 1265  npx create-react-app .
+ 1268  ext
+ 1271  LS
+ 1277  npm install express cors dotenv\nnpm install -D nodemon\n
+ 1278  npm init -y\nnpm install express cors dotenv mongoose bcrypt jsonwebtoken\nnpm install -D nodemon\n
+ 1286  cd public
+ 1290  cp postcss.config.cjs ../../digital_shersha
+ 1291  co tailwind.config.cjs ../../digital_shersha
+ 1292  cp tailwind.config.cjs ../../digital_shersha
+ 1295  cat index.html
+ 1298  cat App.jsx
+ 1301  cp App.jsx /home/kali/Desktop/digital_shersha/frontend/src
+ 1302  cp index.css /home/kali/Desktop/digital_shersha/frontend/src
+ 1303  cp assets /home/kali/Desktop/digital_shersha/frontend/src
+ 1304  cp -r assets /home/kali/Desktop/digital_shersha/frontend/src
+ 1305  cp main.jsx /home/kali/Desktop/digital_shersha/frontend/src
+ 1306  ls utils
+ 1307  cp -r utils /home/kali/Desktop/digital_shersha/frontend/src
+ 1311  cat Home.jsx
+ 1312  import React, { useEffect, useState } from 'react';
+ 1313  import { useNavigate, useLocation } from 'react-router-dom';
+ 1314  import Header from '../components/Header';
+ 1315  import Footer from '../components/Footer';
+ 1316  import NoticeSection from '../components/NoticeSection';
+ 1317  import ScoreGraph from '../components/ScoreGraph';
+ 1318  import Testimonials from '../components/Testimonials';
+ 1319  import AuthPopupWrapper from '../components/auth/AuthPopupWrapper';
+ 1321  cp Home.jsx /home/kali/Desktop/digital_shersha/frontend/src/pages
+ 1324  cat eslint.config.js
+ 1327  cat tailwind.config.cjs
+ 1331  cat index.css
+ 1346  git commit -m "first commit"
+ 1347  git branch -M main
+ 1354  git satus
+ 1361  git commit -m "Frontend Dependency Changed"
+ 1362  git push -u origin main
+ 1363  git checkout -b dev
+ 1367  npm install -D tailwindcss postcss autoprefixer\nnpx tailwindcss init -p\n
+ 1368  node -v\nnpm -v\n
+ 1369  npm install -D tailwindcss postcss autoprefixer
+ 1370  ./node_modules/.bin/tailwindcss init -p
+ 1380  ls -a frontend
+ 1381  cat frontend/.gitignore
+ 1388  git add frontend
+ 1390  git rm -r --cached .
+ 1394  git remote add origin https://github.com/Pintucsc22/digital_shersha.git
+ 1395  git commit -m "Frontend file updated with tailwind"
+ 1405  npm install nodemailer
+ 1427  cat postcss.config.cjs
+ 1432  cd digital_shersha
+ 1434  mv postcss.config.cjs ./frontend
+ 1435  mv tailwind.config.cjs ./frontend
+ 1437  npm install -D @tailwindcss/postcss
+ 1438  cd..
+ 1450  git commit -m "Backend Setup with Registration sucessfully"
+ 1451  git branch
+ 1455  git commit -m "Teacher Login Sucessfully"
+ 1458  sudo apt-get clean
+ 1459  sudo apt-get autoclean
+ 1460  sudo apt-get autoremove
+ 1461  sudo rm -rf /tmp/*
+ 1462  sudo rm -rf ~/.cache/*
+ 1463  sudo journalctl --vacuum-time=7d
+ 1464  sudo find / -type f -size +100M -exec ls -lh {} \; 2>/dev/null
+ 1465  cd ~/Desktop/ForgeFlow/frontend\nrm -rf node_modules/.cache\nrm -rf node_modules/@next/swc-linux-*
+ 1466  cd ~/Desktop/smart-attendance-system/frontend\nrm -rf node_modules/.cache\nrm -rf node_modules/@next/swc-linux-*
+ 1467  rm -rf ~/.local/share/Trash/*
+ 1468  sudo rm -rf /opt/Postman
+ 1469  rm ~/postman.tar.gz
+ 1470  rm -rf ~/.config/Postman\nrm -rf ~/.cache/Postman
+ 1472  cd ~/Desktop/bengaldigexam/frontend\nrm -rf node_modules/.cache\nrm -rf node_modules/@next/swc-linux-*
+ 1477  top -o %CPU
+ 1484  git commit -m "Topic Wise exam creation Sucessful for teacher"
+ 1495  git commit -m "MCQ Question setup Sucessful by Teacher"
+ 1502  cd models
+ 1505  cd routes
+ 1507  cat studentUserRoutes.js
+ 1509  cd controllers
+ 1511  cat studentUserController.js
+ 1517  git commit -m "Student exam assign sucessful by the Teacher"
+ 1524  cd src
+ 1526  cd pages
+ 1528  ls student
+ 1533  cat controllers/resultController.js
+ 1536  cat routes/resultRoutes.js
+ 1538  cd Desktop/BanglaShersha
+ 1546  npm start
+ 1548  ali㉿kali)-[~/Desktop/digital_shersha/frontend]
+ 1549  └─$ 
+ 1554  npm create vite@latest frontend
+ 1559  node -v
+ 1560  npm -v
+ 1561  rm -rf node_modules package-lock.json
+ 1562  npm install -D tailwindcss postcss autoprefixer\nnpx tailwindcss init -p
+ 1563  npm install vite@5.4.8 @vitejs/plugin-react@4.3.1 -D
+ 1564  npm audit fix --force
+ 1565  rm -rf node_modules package-lock.json\nnpm install
+ 1567  npm install react-router-dom
+ 1570  npm install recharts
+ 1572  npm install axios
+ 1579  top
+ 1581  pkill -f node
+ 1588  git commit -m "Student Dashboard Page Sucessfull"
+ 1595  git stauts
+ 1598  git commit -m "Exam Visiabilty sucessfull for assign students "
+ 1602  cd Desktop/bengaldigexam
+ 1606  ls controllers
+ 1607  ls models
+ 1608  ls routes
+ 1609  cp ./routes/resultRoutes.js ../../digital_shersha/backend/routes
+ 1610  cp ./models/Result.js ../../digital_shersha/backend/models
+ 1611  cp ./controllers/resultController.js ../../digital_shersha/backend/controllers
+ 1617  git commit -m "Student exam submit sucessfull"
+ 1621  git commit -m "Score update sucessfully"
+ 1649  npm install prop-types
+ 1653  npm install dayjs
+ 1663  git commit -m "McqQuestionManger updated, Teacher UI Upadte"
+ 1665  date
+ 1667  git commit -m "Question lock function added"
+ 1671  npm run dev
+ 1677  curl http://localhost:5000
+ 1678  curl http://192.168.194.128:5000
+ 1679  curl http://localhost:5000/api/hello\ncurl http://192.168.194.128:5000/api/hello\n
+ 1680  curl http://localhost:5000/api/hello
+ 1681  curl http://192.168.194.128:5000/api/hello\n
+ 1682  sudo ufw status
+ 1683  sudo iptables -L
+ 1696  docker kill d64c4e0ba676 789a994bfe91 ae17a9e7d2c3
+ 1697  docker stop d64c4e0ba676 789a994bfe91
+ 1698  docker kill d64c4e0ba676 789a994bfe91
+ 1699  docker rm d64c4e0ba676 789a994bfe91 ae17a9e7d2c3
+ 1702  docker stop 372dd9c3a92c 03b4596d7db3 c11039a83f39
+ 1703  docker rm 372dd9c3a92c 03b4596d7db3 c11039a83f39
+ 1714  sudo lsof -i :5000
+ 1715  ss -tulpn
+ 1717  docker-compose down
+ 1759  docker-compose build --no-cache backend\ndocker-compose up
+ 1761  cd Desktop/digital_shersha/backend
+ 1762  node index.js
+ 1763  npm install helmet
+ 1764  npm install
+ 1765  npm install morgan
+ 1766  npm install express-rate-limit
+ 1768  cd Desktop/digital_shersha/frontend
+ 1769  npm run dev -- --host
+ 1771  docker logs exam-backend
+ 1772  curl http://localhost:5000/api/student/exam
+ 1775  Cd Desktop/digital_shersha
+ 1779  git commit -m "Docker Setup, environment change, basic ui setup , "
+ 1784  mongosh
+ 1786  docker exec -it exam-mongo mongo
+ 1787  docker exec -it exam-mongo mongosh
+ 1790  git commit -m "Student exam page back,minimize, switch browser block"
+ 1792  git push -u origin dev
+ 1797  docker compose built
+ 1798  docker compose --built
+ 1800  docker ps
+ 1801  sudo systemctl stop mongod
+ 1848  docker-compose up --build
+ 1849  docker compose down
+ 1851  cd Desktop/digital_shersha
+ 1854  docker ps -a
+ 1855  docker rmi a9c03d66a39f 53c1304d884 9f601be9210a 5b211b57cf04 76d65f5f9844
+ 1857  docker rmi 364b50fbc631 95b0aaae9f5e ae9361ceb22e a288062a1417 04fed2b4df81 b62ef240607a 07272a7c8429 4c85c91d840c d192144e053d
+ 1859  docker rmi 4aa727aee4f3 c665b620574 c86bbf19be40 9c894f692e82 1ce58105c288 09224a1c6b68 a5d25bd221ad abd904204f2f
+ 1861  docker rmi e4156e225e1d a4da11fb7e92 000994260990 f38380c4c598 528e24142b67 d769fedb3960 0936ed45a0e0 f8d21a99b54e d4166ac4cbbe c0fa9c2315cc 2ad89ad57cca 4865a3b0a70a 7ebf68ccdde9 dc552ddd3374 22a021f3a975 3c8dd8e34ac7 821a1ebdf5a2 4163357deae1 9260156a4bde 177c282ed858 4c254b8045f9
+ 1863  docker rmi f53c1304d884 0ab02c47393e 8669f01d2ae6
+ 1867  cat Dockerfile
+ 1869  code .
+ 1870  cd backend
+ 1874  docker build -t digital_shersha-backend:latest .
+ 1876  docker tag digital_shersha-backend:latest gituser1/digital_shersha-backend:latest
+ 1877  docker push gituser1/digital_shersha-backend:latest
+ 1879  cd frontend/
+ 1885  docker build -t digital_shersha-frontend:latest .
+ 1887  docker tag digital_shersha-frontend:latest gituser1/digital_shersha-frontend:latest
+ 1891  docker build -t gituser1/digital_shersha-frontend:latest ./frontend
+ 1893  docker tag 40b22ed379f6 gituser1/digital_shersha-frontend:latest
+ 1898  cat frontend/.env
+ 1899  cd .
+ 1901  cd frontend
+ 1902  docker build -t gituser1/digital_shersha-frontend:latest .
+ 1904  docker push gituser1/digital_shersha-frontend:latest
+ 1906  docker images
+ 1907  docker rmi 3a8d00452114
+ 1908  docker run --rm -it gituser1/digital_shersha-frontend:latest sh
+ 1909  ls -a
+ 1910  ls -al
+ 1912  docker build -t gituser1/digital_shersha-frontend:latest ./frontend\ndocker push gituser1/digital_shersha-frontend:latest\n
+ 1918  ssh -i ec2.pem ec2-user@3.108.249.121
+ 1920  python3 --version
+ 1921  cd Desktop
+ 1922  mkdir finops
+ 1923  cd finops
+ 1924  unzip finops_free_tier.zip -d .
+ 1929  cat requirements.txt 
+ 1930  python3 -m venv .venv
+ 1931  source .venv/bin/activate
+ 1939  python3 -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt\n
+ 1941  cat requirements.txt
+ 1942  sudo apt install -y python3-pandas python3-matplotlib python3-numpy python3-sqlalchemy
+ 1943  pip install -r requirements.txt --no-cache-dir
+ 1944  echo -e "boto3==1.34.162\nsqlalchemy>=2.0\nmatplotlib>=3.10" > requirements.txt\npip install -r requirements.txt --no-cache-dir
+ 1945  python -c "import boto3, sqlalchemy, matplotlib; print('✅ AWS FinOps ready')"
+ 1949  cat init_db.py
+ 1950  python init_db.py --db finops.db
+ 1952  vim aws_fetch.py
+ 1953  python aws_fetch.py --db finops.db --start 2025-08-01 --end 2025-08-23 --debug
+ 1956  sudo apt install -y awscli
+ 1957  aws configure
+ 1958  aws sts get-caller-identity
+ 1959  aws ce get-cost-and-usage \\n  --time-period Start=2025-08-01,End=2025-08-23 \\n  --granularity DAILY \\n  --metrics "UnblendedCost"\n
+ 1960  [200~python aws_fetch.py --db finops.db --start 2025-08-01 --end 2025-08-23
+ 1961  python aws_fetch.py --db finops.db --start 2025-08-01 --end 2025-08-23
+ 1962  sqlite3 finops.db "SELECT * FROM daily_usage LIMIT 5;"
+ 1963  sqlite3 finops.db "SELECT * FROM services;"
+ 1965  cd
+ 1967  sudo apt-get install -y apt-transport-https software-properties-common
+ 1968  sudo mkdir -p /etc/apt/keyrings/
+ 1969  sudo wget -q -O - https://packages.grafana.com/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/grafana.gpg
+ 1970  echo "deb [signed-by=/etc/apt/keyrings/grafana.gpg] https://packages.grafana.com/oss/deb stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
+ 1971  sudo apt-get update
+ 1972  sudo apt-get install grafana -y
+ 1973  sudo systemctl enable grafana-server\nsudo systemctl start grafana-server
+ 1974  cd Desktop/finops
+ 1976  cd finops_free_tier
+ 1978  sudo mkdir -p /var/lib/grafana/data
+ 1979  sudo cp /home/kali/Desktop/finops/finops_free_tier/finops.db /var/lib/grafana/data/
+ 1980  sudo chown grafana:grafana /var/lib/grafana/data/finops.db
+ 1981  sudo chmod 644 /var/lib/grafana/data/finops.db
+ 1982  sudo chown grafana:grafana /var/lib/grafana/data/finops.db\nsudo chmod 664 /var/lib/grafana/data/finops.db\n
+ 1983  sudo chown grafana:grafana /var/lib/grafana/data\nsudo chmod 775 /var/lib/grafana/data\n
+ 1985  vim finops_dashboard.json
+ 1987  cat finops_dashboard.json
+ 1988  clear
+ 1989  git init
+ 1990  vim .gitignore
+ 1991  git remote add origin https://github.com/Pintucsc22/finops_free_tier.git
+ 1992  git add .gitignore
+ 1993  git add .
+ 1995  cat aws_fetch.py
+ 1996  git status
+ 1997  git commit -m "Initial commit: FinOps Free Tier Tracker project"
+ 1998  git branch -M main\ngit push -u origin main\n
+ 2000  exit
+ 2002  mkdir apps
+ 2007  tree apps
+ 2011  cd frappe
+ 2014  git clone https://github.com/frappe/learning-management-system.git lms
+ 2015  git clone https://github.com/frappe/lms.git
+ 2019  sudo apt update\nsudo apt install -y libxml2-dev libxslt1-dev python3-dev zlib1g-dev
+ 2020  bench --site your-site-name install-app lms
+ 2021  bench get-app lms ./apps/lms
+ 2024  sudo mariadb
+ 2025  bench new-site lms.local
+ 2026  bench new-site lms.local --force
+ 2027  sudo mariadb
+ 2028  bench new-site lms.local --force
+ 2029  sudo mariadb
+ 2030  bench new-site lms.local --force \\n    --mariadb-root-username frappe_user \\n    --mariadb-root-password your_password
+ 2031  bench --site lms.local install-app lms
+ 2032  ls
+ 2033  cd apps
+ 2034  ls
+ 2035  cd lms
+ 2036  ls
+ 2037  sudo apt install -y libxml2-dev libxslt1-dev python3-dev
+ 2038  cd ..
+ 2039  /home/kali/frappe-bench/env/bin/python -m pip install -e ./apps/lms
+ 2040  sudo apt update\nsudo apt install -y libxml2-dev libxslt1-dev python3-dev build-essential
+ 2041  /home/kali/frappe-bench/env/bin/python -m pip install --upgrade pip setuptools wheel
+ 2042  /home/kali/frappe-bench/env/bin/python -m pip install --no-cache-dir -e ./apps/lms
+ 2043  pip install lxml==4.9.3 --pre
+ 2044  source env/bin/activate
+ 2045  sudo apt install -y python3-dev libxml2-dev libxslt1-dev build-essential
+ 2046  pip install lxml==4.9.3
+ 2047  pip install --upgrade pip setuptools wheel\npip install lxml==4.9.3 --use-pep517
+ 2048  sudo apt update\nsudo apt install -y libxml2-dev libxslt1-dev python3-dev build-essential\n
+ 2049  pip install lxml==4.9.3
+ 2050  sudo apt install python3.11 python3.11-venv python3.11-dev
+ 2051  pip install --upgrade pip setuptools wheel\npip install lxml==4.9.3 --use-pep517
+ 2052  pip install lxml --upgrade
+ 2053  pip install --upgrade pip setuptools wheel
+ 2054  pip uninstall -y lxml
+ 2055  pip install lxml --prefer-binary
+ 2056  sudo apt install libxml2-dev libxslt1-dev zlib1g-dev\npip install --upgrade lxml
+ 2057  pip install --no-binary :all: --upgrade lxml
+ 2058  pip install --no-binary :all: --upgrade --force-reinstall lxml
+ 2059  python -c "import lxml; print(lxml.__version__)"
+ 2060  pip install -r requirements.txt
+ 2061  ls
+ 2062  bench setup requirements
+ 2063  apt search python3.11
+ 2064  python --v
+ 2065  python --version
+ 2066  cd ..
+ 2067  sudo apt install python3.11 python3.11-venv python3.11-dev
+ 2068  sudo apt update\nsudo apt install software-properties-common -y\nsudo add-apt-repository ppa:deadsnakes/ppa\nsudo apt update
+ 2069  sudo apt install python3.11 python3.11-venv python3.11-dev -y
+ 2070  sudo apt update\nsudo apt install -y build-essential zlib1g-dev libncurses5-dev \\n  libgdbm-dev libnss3-dev libssl-dev libreadline-dev libffi-dev \\n  libsqlite3-dev wget libbz2-dev liblzma-dev
+ 2071  cd /usr/src\nsudo wget https://www.python.org/ftp/python/3.11.9/Python-3.11.9.tgz\nsudo tar xzf Python-3.11.9.tgz\ncd Python-3.11.9
+ 2072  sudo ./configure --enable-optimizations --prefix=/usr/local/python3.11\nsudo make -j$(nproc)\nsudo make altinstall
+ 2073  /usr/local/python3.11/bin/python3.11 --version
+ 2074  cd 
+ 2075  cd frappe-bench
+ 2076  /usr/local/python3.11/bin/python3.11 -m venv env
+ 2077  source env/bin/activate
+ 2078  pip install -U pip setuptools wheel
+ 2079  pip install -U cryptography\npip install frappe-bench
+ 2080  bench init --frappe-branch version-15 frappe-bench
+ 2081  bench new-site mysite.localhost
+ 2082  ls
+ 2083  cd apps
+ 2084  ls
+ 2085  cd ..
+ 2086  bench setup requirements
+ 2087  cd ~/frappe-bench\nrm -rf env\npython3.11 -m venv env
+ 2088  python3.11 --version
+ 2089  ls /usr/local/bin/python3.11
+ 2090  cd 
+ 2091  ls /usr/local/bin/python3.11
+ 2092  /usr/local/python3.11/bin/python3.11 --version
+ 2093  cd frappe-bench
+ 2094  rm -rf env
+ 2095  deactivate
+ 2096  /usr/local/python3.11/bin/python3.11 -m venv env
+ 2097  source env/bin/activate
+ 2098  python --version
+ 2099  pip install -U pip setuptools wheel
+ 2100  pip install -r apps/frappe/requirements.txt
+ 2101  ls apps/frappe
+ 2102  pip install -e apps/frappe
+ 2103  pip install -e apps/lms
+ 2104  pip install "beautifulsoup4~=4.13.4"
+ 2105  cd apps/lms
+ 2106  ls
+ 2107  vi pyproject.toml
+ 2108  pip install -e apps/lms
+ 2109  cd ..
+ 2110  pip install -e apps/lms
+ 2111  cd apps/lms
+ 2112  vi pyproject.toml
+ 2113  cd ..
+ 2114  pip install -e apps/lms
+ 2115  ls apps/lms | grep pyproject.toml
+ 2116  cd apps/lms
+ 2117  ls
+ 2118  cat pyproject.toml
+ 2119  vi pyproject.toml
+ 2120  cd ..
+ 2121  pip install -e apps/lms --no-build-isolation
+ 2122  cd apps/lms
+ 2123  vi pyproject.toml
+ 2124  cat pyproject.toml
+ 2125  cd ..
+ 2126  sudo apt install -y libxml2-dev libxslt1-dev python3-dev
+ 2127  pip install -e apps/lms --no-build-isolation
+ 2128  pip install flit_core
+ 2129  pip install -e apps/lms --no-build-isolation
+ 2130  ls sites
+ 2131  bench --site lms.local install-app lms
+ 2132  bench start
+ 2133  pip install honcho
+ 2134  bench start
+ 2135  sudo vim /etc/hosts
+ 2136  bench restart
+ 2137  sudo cat /etc/hosts
+ 2138  ls sites/lms.local
+ 2139  bench --site lms.local list-apps
+ 2140  bench start
+ 2141  bench build
+ 2142  swapon --show
+ 2143  free -h
+ 2144  sudo swapoff /swapfile
+ 2145  sudo fallocate -l 4G /swapfile
+ 2146  sudo chmod 600 /swapfile
+ 2147  sudo mkswap /swapfile
+ 2148  sudo swapon /swapfile
+ 2149  swapon --show
+ 2150  free -h
+ 2151  bench build --app lms
+ 2152  bench restart
+ 2153  bench start
